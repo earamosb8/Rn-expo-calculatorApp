@@ -18,7 +18,9 @@ const CalculatorApp = () =>{
         divideOperation,
         subTractOperation,
         multiplyOperation,
-        addOperation
+        addOperation,
+        calculateSubResult,
+        calculateResult
     } = useCalculator();
     return (
     <View style={globalStyles.calculatorContainer}>
@@ -107,6 +109,28 @@ const CalculatorApp = () =>{
 
         <View style={globalStyles.row}>
             <CalculatorButton 
+                label="1" 
+                blackText 
+                color={Colors.lightGray}
+                onPress={() => buildNumber("1")}/>
+            <CalculatorButton 
+                label="2" 
+                blackText
+                color={Colors.lightGray} 
+                onPress={() => buildNumber("2" )}/>
+            <CalculatorButton 
+                label="3" 
+                blackText
+                color={Colors.lightGray}
+                onPress={() => buildNumber("3" )}/>
+            <CalculatorButton  
+                label="+"
+                color={Colors.orange}
+                onPress={addOperation}/>
+        </View>
+
+        <View style={globalStyles.row}>
+            <CalculatorButton 
                 label="0" 
                 blackText
                 color={Colors.lightGray} 
@@ -120,7 +144,7 @@ const CalculatorApp = () =>{
             <CalculatorButton  
                 label="="
                 color={Colors.orange}
-                onPress={() => buildNumber("=" )}/>
+                onPress={calculateResult}/>
         </View>
       </View>
     )
